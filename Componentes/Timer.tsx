@@ -24,11 +24,12 @@ export const Timer =({time}: Props) =>{
 const styles = StyleSheet.create({
 container: {
     
-    backgroundColor: '#fff',
+    backgroundColor: '#020202',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 50,
     marginBottom: 20,
+    borderRadius: 50,
 },  
 time: {
     fontSize: 60,
