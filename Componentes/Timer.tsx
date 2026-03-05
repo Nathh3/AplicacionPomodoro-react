@@ -1,20 +1,19 @@
-import { View, Text , StyleSheet } from "react-native";
+import { View, Text, StyleSheet } from "react-native";
 
-interface Props{
+interface Props {
     time: number;
 }
 
-export const Timer =({time}: Props) =>{
-    const FormatoTiempo = 
-    `${Math.floor(time / 60).toString()
-        .padStart(2,'0')}:${
-            (time % 60).toString()
-            .padStart(2,'0')        
-    }`;
+export const Timer = ({ time }: Props) => {
+    const minutos = Math.floor(time / 60);
+    const segundos = time % 60;
+    const minutosTexto = minutos.toString().padStart(2, '0');
+    const segundosTexto = segundos.toString().padStart(2, '0');
+
     return (
         <View style={styles.container}>
-            <Text style= {styles.time}>
-                {FormatoTiempo}               
+            <Text style={styles.time}>
+                {minutosTexto}:{segundosTexto}
             </Text>
         </View>
     );

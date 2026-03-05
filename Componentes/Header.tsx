@@ -1,6 +1,6 @@
 import { View, Text, StyleSheet, Touchable, TouchableOpacity } from "react-native";
 
-const opciones = ["Pomodoro", "Descanso Corto", "Descanso Largo"]
+const opciones = ["Pomodoro", "Descanso Corto", "Descanso Largo", "Personalizado"]
 
 interface Props {
     setTime: React.Dispatch <React.SetStateAction<number>>;
@@ -10,13 +10,13 @@ interface Props {
 export const Header= ({setTime, currentTime, setCurrentTime}: Props) =>  {
 
     function handlePress(index:number):void{
-        if(index===opciones.length){
+        if(index === 3){
             setCurrentTime(index);
         }
         else{
-            const newTime = (index ===0?25:(index === 1 ? 5:15));
+            const newTime = (index === 0 ? 25 : (index === 1 ? 5 : 15));
             setCurrentTime(index);
-            setTime(newTime *60)
+            setTime(newTime * 60);
         }
     }
     return(
@@ -63,6 +63,5 @@ itemStyle: {
     borderRadius:15,
     alignItems: "center",
     borderColor:"white"
-
 }
 });
